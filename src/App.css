@@ -1,38 +1,236 @@
-.App {
-  text-align: center;
+:root {
+  --bg-color: #fae1dd;
+  --env-color: #ffb3c1;
+  --env-border: #ff8fa3;
+  --card-color: #ffffff;
+  --text-color: #c9184a;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.container {
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  font-family: 'Arial', sans-serif;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: var(--env-color);
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.envelope-wrapper .envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+}
+
+/* The top flap of the envelope */
+.envelope-wrapper .flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid var(--env-border);
+  transform-origin: top;
+  transition: transform 0.4s ease, z-index 0.4s;
+  z-index: 4;
+}
+
+/* The main body of the envelope */
+.envelope-wrapper .front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 100px solid transparent;
+  border-left: 150px solid var(--env-color);
+  border-right: 150px solid var(--env-color);
+  border-bottom: 100px solid var(--env-border);
+  z-index: 3;
+}
+
+/* The secret card inside */
+.envelope-wrapper .card {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 260px;
+  height: 170px;
+  background-color: var(--card-color);
+  border-radius: 5px;
+  z-index: 2;
+  transition: transform 0.4s ease, z-index 0.4s;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.text {
+  text-align: center;
+  padding: 15px;
+  color: var(--text-color);
+}
+
+.text h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.text p {
+  font-size: 0.9rem;
+  margin: 10px 0;
+}
+
+.heart-icon {
+  font-size: 24px;
+}
+
+/* Opening Animation Logic */
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1; /* Moves flap behind everything else */
+}
+
+.envelope-wrapper.open .card {
+  transform: translateY(-100px);
+  z-index: 5; /* Brings card to the front */
+}
+
+.hint {
+  margin-top: 40px;
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+:root {
+  --bg-color: #fae1dd;
+  --env-color: #ffb3c1;
+  --env-border: #ff8fa3;
+  --card-color: #ffffff;
+  --text-color: #c9184a;
+  --yes-color: #4cd137;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  font-family: 'Arial', sans-serif;
+  overflow: hidden; /* Prevents scrollbars if the button moves far */
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: var(--env-color);
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid var(--env-border);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+  z-index: 4;
+}
+
+.front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 100px solid transparent;
+  border-left: 150px solid var(--env-color);
+  border-right: 150px solid var(--env-color);
+  border-bottom: 100px solid var(--env-border);
+  z-index: 3;
+}
+
+.card {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 260px;
+  height: 170px;
+  background-color: var(--card-color);
+  border-radius: 5px;
+  z-index: 2;
+  transition: transform 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.text {
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* Button Styling */
+.btn-group {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.yes-btn {
+  background-color: var(--yes-color);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.no-btn {
+  background-color: var(--text-color);
+  color: white;
+  z-index: 10; /* Ensure it stays above the envelope when teleporting */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Open State */
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.open .card {
+  transform: translateY(-130px);
+  z-index: 5;
+}
+
+.hint {
+  margin-top: 50px;
+  color: var(--text-color);
+  font-weight: bold;
 }
